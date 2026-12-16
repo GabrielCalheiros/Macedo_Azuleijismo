@@ -1107,10 +1107,41 @@ ol {
 .project-dialog__media {
   background-color: var(--bg-primary);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 0.85rem;
   padding: 1.25rem;
   border-right: 1px solid var(--border-subtle);
+}
+
+.project-dialog__thumbs {
+  display: flex;
+  gap: 0.65rem;
+  justify-content: center;
+}
+
+.project-dialog__thumb {
+  width: 84px;
+  height: 63px;
+  padding: 2px;
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-secondary);
+  opacity: 0.65;
+  transition: opacity var(--duration-fast) var(--ease-architectural),
+    border-color var(--duration-fast) var(--ease-architectural);
+}
+
+.project-dialog__thumb:hover,
+.project-dialog__thumb[aria-pressed='true'] {
+  opacity: 1;
+  border-color: var(--accent-primary);
+}
+
+.project-dialog__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .project-dialog__media img {

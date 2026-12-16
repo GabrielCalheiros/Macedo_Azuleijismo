@@ -1,8 +1,9 @@
 /**
  * Macedo Acabamentos — Catálogo de Obras Reais
  *
- * Cada imagem é utilizada uma única vez no site (sem repetições),
- * priorizando as versões aprimoradas (*_better.png / WebP otimizado).
+ * Cada projeto utiliza as versões aprimoradas (*_better.png / WebP otimizado).
+ * Fotografias do mesmo ambiente são agrupadas em um único projeto (`gallery`)
+ * para evitar cartões redundantes.
  * Nota: `servico4` é utilizado exclusivamente no Banner Principal (Hero).
  */
 window.MACEDO_PROJECTS = Object.freeze([
@@ -26,6 +27,60 @@ window.MACEDO_PROJECTS = Object.freeze([
       'Revestimento branco em relevo valorizando a bancada principal',
       'Alinhamento uniforme entre piso amplo, ilha e torre da churrasqueira',
       'Recortes e arremates limpos em quinas e pontos elétricos',
+    ],
+  },
+  {
+    id: 'box-contemporaneo',
+    title: 'Box Contemporâneo',
+    category: 'Banheiros',
+    categorySlug: 'banheiros',
+    featured: false,
+    imageBase: 'servico15',
+    imageAlt:
+      'Box de banheiro com grandes placas cinzas nas paredes, faixa vertical amadeirada, nicho embutido e piso claro marmorizado',
+    summary:
+      'Revestimento de box com placas amplas em tom cinza, faixa vertical amadeirada, nicho embutido e recortes precisos para registros.',
+    detailNote:
+      'Nicho embutido com bordas alinhadas às juntas das placas e transições limpas entre piso e paredes.',
+    details:
+      'Banheiro revestido em placas amplas nas paredes e no piso, destacando a faixa vertical amadeirada na área do chuveiro, a paginação alinhada das juntas e o nicho retangular embutido com recortes hidráulicos limpos.',
+    services: ['Porcelanato', 'Azulejismo', 'Acabamento Fino'],
+    highlights: [
+      'Nicho embutido com alinhamento contínuo em relação às juntas da parede',
+      'Composição de grandes placas cinzas com faixa vertical amadeirada',
+      'Recortes precisos para registros hidráulicos e encontro entre piso e paredes',
+    ],
+  },
+  {
+    id: 'banheiro-contemporaneo',
+    title: 'Banheiro Contemporâneo',
+    category: 'Banheiros',
+    categorySlug: 'banheiros',
+    featured: false,
+    imageBase: 'servico7',
+    imageAlt:
+      'Área de banho com grandes placas marmorizadas cinza, parede clara com faixa em estilo tijolo aparente e recortes junto à janela e ao ralo',
+    gallery: [
+      {
+        base: 'servico7',
+        alt: 'Vista ampla do banheiro com grandes placas marmorizadas cinza, faixa decorativa em tijolo e recorte junto à janela',
+      },
+      {
+        base: 'servico8',
+        alt: 'Detalhe da parte inferior da parede marmorizada cinza com recortes para pontos hidráulicos e encontro com o piso claro',
+      },
+    ],
+    summary:
+      'Combinação de placas amplas marmorizadas cinza, revestimento claro e faixa decorativa em tijolo aparente na área de banho.',
+    detailNote:
+      'Recortes alinhados junto à janela, saídas hidráulicas e encontro com o piso claro e ralo.',
+    details:
+      'Ambiente com paginação alinhada de grandes placas marmorizadas cinza, combinadas a revestimento claro, faixa decorativa em tijolo e recortes cuidadosos para acomodar conexões hidráulicas e esquadria.',
+    services: ['Porcelanato', 'Azulejismo', 'Acabamento Fino'],
+    highlights: [
+      'Assentamento alinhado de grandes placas marmorizadas com juntas regulares',
+      'Recortes limpos para conexões hidráulicas e contorno da janela',
+      'Transição organizada entre os diferentes revestimentos das paredes e o piso',
     ],
   },
   {
@@ -103,17 +158,71 @@ window.MACEDO_PROJECTS = Object.freeze([
     imageBase: 'servico11',
     imageAlt:
       'Balcão com revestimento texturizado em tom cinza, tampo escuro e parede principal com placas marmorizadas brancas',
+    gallery: [
+      {
+        base: 'servico11',
+        alt: 'Vista frontal do balcão revestido com peças texturizadas e parede principal em placas marmorizadas brancas',
+      },
+      {
+        base: 'servico13',
+        alt: 'Vista ampla do mesmo ambiente integrando o balcão revestido ao piso cinza em grandes placas e rodapés alinhados',
+      },
+    ],
     summary:
-      'Combinação de revestimento texturizado no balcão e placas marmorizadas na parede principal, com rodapés e quinas alinhadas.',
+      'Combinação de revestimento texturizado no balcão, placas marmorizadas na parede principal e piso cinza com rodapés alinhados.',
     detailNote:
-      'Encontros discretos entre formatos distintos na parede, no balcão e no piso.',
+      'Encontros discretos entre formatos distintos na parede, no balcão, no piso e nos rodapés.',
     details:
-      'Ambiente interno integrando placas retangulares brancas marmorizadas na parede principal, peças texturizadas na face do balcão e arremates limpos nas extremidades.',
+      'Ambiente interno integrando placas retangulares brancas marmorizadas na parede principal, peças texturizadas na face do balcão, piso cinza de grandes dimensões e arremates limpos nas extremidades e rodapés.',
     services: ['Azulejismo', 'Porcelanato', 'Acabamento Fino'],
     highlights: [
       'Placas marmorizadas com alinhamento contínuo na parede principal',
       'Revestimento texturizado valorizando a frente e as quinas do balcão',
-      'Acabamento discreto em rodapés e encontros com o tampo',
+      'Integração limpa com piso cinza amplo e rodapés perimetrais',
+    ],
+  },
+  {
+    id: 'revestimento-sofisticado',
+    title: 'Revestimento Sofisticado',
+    category: 'Revestimentos Internos',
+    categorySlug: 'revestimentos',
+    featured: false,
+    imageBase: 'servico6',
+    imageAlt:
+      'Ambiente interno com paredes revestidas em grandes placas brilhantes com veios suaves e recortes alinhados ao redor da janela',
+    summary:
+      'Assentamento de grandes placas brilhantes com veios suaves e paginação alinhada em paredes internas.',
+    detailNote:
+      'Continuidade visual das juntas nos cantos internos e recorte preciso ao redor da janela.',
+    details:
+      'Paredes internas revestidas com placas de grande formato e acabamento brilhante, evidenciando regularidade das juntas, alinhamento nos cantos e acabamento ao redor da esquadria.',
+    services: ['Porcelanato', 'Azulejismo', 'Acabamento Fino'],
+    highlights: [
+      'Paginação alinhada de placas de grande formato com juntas finas e uniformes',
+      'Continuidade das linhas de junta entre paredes adjacentes',
+      'Recortes ajustados ao redor da esquadria da janela',
+    ],
+  },
+  {
+    id: 'marmore-elegante',
+    title: 'Mármore Elegante',
+    category: 'Revestimentos Internos',
+    categorySlug: 'revestimentos',
+    featured: false,
+    imageBase: 'servico16',
+    imageAlt:
+      'Paredes internas revestidas em grandes placas brancas com veios cinza, recortes na janela e pontos elétricos',
+    summary:
+      'Revestimento de paredes em grandes placas brancas com veios acinzentados, juntas regulares e recortes limpos.',
+    detailNote:
+      'Acabamento ajustado ao contorno da janela, pontos elétricos e encontros junto ao teto.',
+    details:
+      'Ambiente revestido em toda a altura das paredes com placas amplas de visual marmorizado claro, mantendo distribuição regular das juntas e recortes cuidadosos em aberturas e pontos elétricos.',
+    services: ['Porcelanato', 'Azulejismo', 'Acabamento Fino'],
+    highlights: [
+      'Alinhamento uniforme de placas amplas por toda a extensão das paredes',
+      'Recortes precisos ao redor da janela e caixas de elétrica',
+      'Encontros limpos nos cantos internos e junto à moldura superior',
     ],
   },
   {

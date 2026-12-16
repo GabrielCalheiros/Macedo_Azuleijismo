@@ -136,10 +136,12 @@
     const categories = [
       { slug: 'todos', label: 'Todos' },
       { slug: 'cozinhas', label: 'Cozinhas' },
+      { slug: 'banheiros', label: 'Banheiros' },
       { slug: 'gourmet', label: 'Áreas Gourmet' },
       { slug: 'piscinas', label: 'Piscinas' },
       { slug: 'escadas', label: 'Escadas' },
       { slug: 'balcoes', label: 'Balcões e Salas' },
+      { slug: 'revestimentos', label: 'Revestimentos Internos' },
     ];
 
     const renderFilters = () => {
@@ -254,6 +256,7 @@
 
     const dialogEls = {
       counter: document.getElementById('dialog-counter'),
+      media: document.querySelector('.project-dialog__media'),
       picture: document.getElementById('dialog-picture'),
       category: document.getElementById('dialog-category'),
       title: document.getElementById('project-dialog-title'),
@@ -266,26 +269,61 @@
       quoteBtn: document.getElementById('dialog-quote-btn'),
     };
 
+    const setDialogPhoto = (base, alt) => {
+      dialogEls.picture.innerHTML = `
+        <source type="image/webp" srcset="assets/servicos/optimized/${escapeHtml(base)}.webp">
+        <img
+          src="assets/servicos/${escapeHtml(base)}_better.png"
+          alt="${escapeHtml(alt)}"
+          width="1448"
+          height="1086"
+          decoding="async"
+        >
+      `;
+    };
+
     const populateDialog = (index) => {
       if (!currentList.length) return;
       currentIndex = (index + currentList.length) % currentList.length;
       const project = currentList[currentIndex];
+      const photos = Array.isArray(project.gallery) && project.gallery.length
+        ? project.gallery
+        : [{ base: project.imageBase, alt: project.imageAlt }];
 
       dialogEls.counter.textContent = `Projeto ${String(currentIndex + 1).padStart(2, '0')} / ${String(currentList.length).padStart(2, '0')}`;
       dialogEls.category.textContent = project.category;
       dialogEls.title.textContent = project.title;
       dialogEls.details.textContent = project.details;
 
-      dialogEls.picture.innerHTML = `
-        <source type="image/webp" srcset="assets/servicos/optimized/${escapeHtml(project.imageBase)}.webp">
-        <img
-          src="assets/servicos/${escapeHtml(project.imageBase)}_better.png"
-          alt="${escapeHtml(project.imageAlt)}"
-          width="1448"
-          height="1086"
-          decoding="async"
-        >
-      `;
+      setDialogPhoto(photos[0].base, photos[0].alt);
+
+      const oldThumbs = dialogEls.media?.querySelector('.project-dialog__thumbs');
+      if (oldThumbs) oldThumbs.remove();
+
+      if (dialogEls.media && photos.length > 1) {
+        const thumbs = document.createElement('div');
+        thumbs.className = 'project-dialog__thumbs';
+        thumbs.setAttribute('role', 'group');
+        thumbs.setAttribute('aria-label', 'Ângulos deste projeto');
+        thumbs.innerHTML = photos
+          .map(
+            (ph, i) => `
+              <button type="button" class="project-dialog__thumb" data-photo-idx="${i}" aria-pressed="${i === 0 ? 'true' : 'false'}" aria-label="Ver foto ${i + 1} de ${escapeHtml(project.title)}">
+                <img src="assets/servicos/optimized/${escapeHtml(ph.base)}-800w.webp" alt="" width="120" height="90" loading="lazy">
+              </button>
+            `
+          )
+          .join('');
+        thumbs.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-photo-idx]');
+          if (!btn) return;
+          const ph = photos[Number(btn.dataset.photoIdx)];
+          if (!ph) return;
+          setDialogPhoto(ph.base, ph.alt);
+          thumbs.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+        });
+        dialogEls.media.appendChild(thumbs);
+      }
 
       dialogEls.services.innerHTML = project.services
         .map((s) => `<span class="tag">${escapeHtml(s)}</span>`)
