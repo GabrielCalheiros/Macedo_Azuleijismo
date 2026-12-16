@@ -1,0 +1,91 @@
+/* ==========================================================================
+   MACEDO ACABAMENTOS — Design System Tokens
+   Color Palette Reference: Elwyn Colors (https://colors.elwyn.co/)
+   Sanzo Wada — Combination #207 adapted for clear section depth:
+     - Primary Black:       #090909
+     - Charcoal Secondary:  #111111
+     - Experience Charcoal: #151618
+     - Card Surface:        #171717
+     - Elevated Surface:    #1D1D1D
+     - Copper/Terracotta:   #A36752 (hover: #B67963)
+     - Glaucous Sage:       #B4CDC2
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* --- Palette Primitives --- */
+  --wada-black: #111111;
+  --wada-sudan-brown: #A36752;
+  --wada-glaucous-green: #B4CDC2;
+
+  /* --- Backgrounds & Surfaces (Distinct Dark Hierarchy) --- */
+  --bg-primary: #090909;
+  --bg-secondary: #111111;
+  --bg-experience: #151618;
+  --bg-surface: #171717;
+  --bg-surface-elevated: #1D1D1D;
+  --bg-overlay: rgba(9, 9, 9, 0.88);
+
+  /* --- Borders & Architectural Hairlines --- */
+  --border-subtle: rgba(255, 255, 255, 0.10);
+  --border-default: rgba(255, 255, 255, 0.16);
+  --border-strong: rgba(255, 255, 255, 0.28);
+  --border-accent: rgba(163, 103, 82, 0.55);
+
+  /* --- Typography Colors (WCAG AA/AAA Verified) --- */
+  --text-primary: #F1F0EA;       /* 17.8:1 on #090909 */
+  --text-secondary: #C2BEB6;     /* 10.3:1 on #111111 */
+  --text-muted: #938E86;         /*  5.6:1 on #171717 */
+  --text-on-light: #090909;
+  --text-on-accent: #FFFFFF;
+
+  /* --- Accents & Interactive States --- */
+  --accent-primary: var(--wada-sudan-brown);
+  --accent-primary-hover: #B67963;
+  --accent-primary-text: #D79E89; /* 7.7:1 on #111111 */
+  --accent-secondary: var(--wada-glaucous-green);
+  --accent-secondary-hover: #C8DDD4;
+  --accent-secondary-soft: rgba(180, 205, 194, 0.10);
+  --accent-primary-soft: rgba(163, 103, 82, 0.14);
+
+  /* --- Semantic Feedback --- */
+  --color-error: #F28B82;
+  --color-error-bg: rgba(242, 139, 130, 0.12);
+  --color-success: #9AD2B4;
+  --color-success-bg: rgba(154, 210, 180, 0.12);
+
+  /* --- Typography Families --- */
+  --font-display: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* --- Type Scale (3 Clear Hierarchy Levels) --- */
+  --text-xs: 0.8125rem;  /* 13px metadata */
+  --text-sm: 0.9375rem;  /* 15px secondary/nav */
+  --text-base: 1.0625rem;/* 17px body */
+  --text-lg: 1.1875rem;  /* 19px lead */
+  --text-xl: clamp(1.25rem, 1.8vw, 1.5625rem);   /* 20-25px card headings */
+  --text-2xl: clamp(1.625rem, 2.5vw, 2.25rem);
+  --text-3xl: clamp(2.125rem, 3.6vw, 3rem);      /* 36-48px section headings */
+  --text-hero: clamp(2.5rem, 5vw, 4.25rem);      /* 40-68px hero headline */
+
+  /* --- Spacing & Layout --- */
+  --container-max: 1240px;
+  --gutter: clamp(1.25rem, 4vw, 3.25rem);
+  --section-py: clamp(4.5rem, 7.5vw, 7rem);      /* 72-112px */
+  --section-py-sm: clamp(3.5rem, 5.5vw, 5.25rem);
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+
+  /* --- Motion --- */
+  --ease-architectural: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
+  --duration-slow: 600ms;
+
+  /* --- Focus Ring --- */
+  --focus-ring: 2px solid var(--accent-secondary);
+  --focus-offset: 3px;
+}
